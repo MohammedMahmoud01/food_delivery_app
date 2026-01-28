@@ -1,0 +1,34 @@
+@startuml
+entity "User" as user {
+  * user_id : UUID <<PK>>
+  --
+  email : String <<Unique>>
+  password_hash : String
+  full_name : String
+  phone_number : String
+  failed_attempts : Integer
+  is_locked : Boolean
+  created_at : Timestamp
+}
+
+entity "Address" as address {
+  * address_id : UUID <<PK>>
+  --
+  user_id : UUID <<FK>>
+  street : String
+  city : String
+  postal_code : String
+  is_default : Boolean
+}
+
+entity "SocialAccount" as social {
+  * social_id : UUID <<PK>>
+  --
+  user_id : UUID <<FK>>
+  provider : String (Google, Apple)
+  provider_user_id : String
+}
+
+user ||--o{ address : "manages"
+user ||--o{ social : "links to"
+@enduml

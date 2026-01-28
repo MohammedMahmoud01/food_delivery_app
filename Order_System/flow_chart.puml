@@ -1,0 +1,32 @@
+@startuml
+start
+:User attempts Login;
+if (Social Login?) then (yes)
+  :Redirect to SSO Provider;
+  :Validate Token;
+else (no)
+  :Enter Email & Password;
+  :Validate Credentials;
+endif
+
+if (Valid?) then (yes)
+  :Initialize Session;
+  :Redirect to Dashboard;
+  stop
+else (no)
+  :Increment "Invalid Attempt" Count;
+  if (Attempts > 5?) then (yes)
+    :Lock Account Temporarily;
+    :Notify User via Email;
+  else (no)
+    :Show Error Message;
+  endif
+  stop
+endif
+
+:User clicks "Forgot Password";
+:Enter Email;
+:Send Secure Reset Link;
+:User Updates Password;
+stop
+@enduml

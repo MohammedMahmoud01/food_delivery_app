@@ -1,0 +1,30 @@
+@startuml
+actor User
+participant "Frontend UI" as FE
+participant "Auth Service" as Backend
+database "User Database" as DB
+
+== Registration ==
+User -> FE: Enters registration details
+FE -> Backend: POST /register
+Backend -> DB: Check if email exists
+DB -> Backend: No user found
+Backend -> DB: Save encrypted credentials
+Backend -> User: Send Confirmation Email
+
+== Authentication (Login) ==
+User -> FE: Enters credentials
+FE -> Backend: POST /login
+Backend -> DB: Fetch user by email
+DB -> Backend: Return hashed password
+Backend -> Backend: Compare hashes
+Backend -> FE: Return JWT/Session Token
+FE -> User: Access Granted
+
+== Profile Update ==
+User -> FE: Updates delivery address
+FE -> Backend: PUT /profile/address (with Token)
+Backend -> DB: Update User record
+DB -> Backend: Success
+Backend -> FE: 200 OK (Profile Updated)
+@enduml
